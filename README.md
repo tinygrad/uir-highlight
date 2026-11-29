@@ -75,6 +75,28 @@ code --install-extension uir-highlight-0.2.7.vsix
 
 Or just open the folder in VSCode and press F5 to try it in an Extension Development Host.
 
+## Emacs
+
+`uir-mode.el` is a major mode for `.uir` files with the same op, axis, ref and
+attribute colors, `#`/`;` comments, `# EXPECT:` lines, brace-aware indentation,
+**M-.** (`xref-find-definitions`) on SSA refs, imenu, and hideshow folding of
+`{ ... }` scopes. Hover types are VS Code only.
+
+```elisp
+;; Emacs 30+
+(use-package uir-mode
+  :vc (:url "https://github.com/tinygrad/uir-highlight" :main-file "uir-mode.el"))
+
+;; or, from a checkout
+(add-to-list 'load-path "/path/to/uir-highlight")
+(require 'uir-mode)
+```
+
+The palette is tuned for dark themes; set `uir-tinygrad-colors` to `nil` to
+use your theme's faces (`uir-op-face`, `uir-axis-face`, ...) instead. The op
+and color tables mirror `gen_grammar.js` / `extension.js`, and `npm test`
+fails if they drift (the Emacs highlighting tests are skipped without `emacs`).
+
 ## Notes
 
 - `end` stays close to its original warm gray with a modest lift to `#746c64`.

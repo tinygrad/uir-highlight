@@ -2,3 +2,4 @@ node_modules
 *.vsix
 gen_grammar.js
 test/**
+uir-mode.el
