@@ -77,6 +77,9 @@ test("hover reports inferred shapes and dtypes for studentgrad operations", () =
 %permuted = permute %loaded [1 0]
 %axis = range 4 slot=0
 %staged = stage %loaded %axis
+%lane = range 8 slot=1 axis=LOCAL
+%mapped = map %loaded %lane
+%shared = stage (permute %mapped [1 0 2]) outer=1 addrspace=LOCAL
 %zero = 0
 %item = index %reshaped %zero %zero
 %flag = cmplt %item 0.0
@@ -94,6 +97,8 @@ test("hover reports inferred shapes and dtypes for studentgrad operations", () =
     ["%permuted", "f32 [3 2]"],
     ["%axis", "i32 []"],
     ["%staged", "f32 [4 2 3]"],
+    ["%mapped", "f32 [8 2 3]"],
+    ["%shared", "f32 [2 8 3]"],
     ["%zero", "i32 []"],
     ["%item", "f32 []"],
     ["%flag", "bool []"],

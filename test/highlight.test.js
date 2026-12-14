@@ -83,7 +83,7 @@ test("named SSA ids and all nested ops use the UIR palette", () => {
 });
 
 test("movement and stack share mint; cast shares ALU yellow", () => {
-  const ops = ["stack", "index", "reshape", "expand", "permute", "pad", "shrink", "flip", "cast", "add"];
+  const ops = ["stack", "index", "map", "reshape", "expand", "permute", "pad", "shrink", "flip", "cast", "add"];
   assert.deepEqual(highlight(ops.join(" ")).map(r => r.color), ops.map(op => ["cast", "add"].includes(op) ? "#ffffc0" : "#D8F9E4"));
 });
 

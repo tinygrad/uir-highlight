@@ -1,11 +1,11 @@
 // Generates syntaxes/uir.tmLanguage.json — run: node gen_grammar.js
 const fs = require("fs");
 
-// Colors from tinygrad/uop/render.py plus studentgrad ASSERT — kept in sync with extension.js.
+// Colors from tinygrad/uop/render.py plus studentgrad ASSERT and MAP — kept in sync with extension.js.
 const OP_COLORS = {
   load: "#ffc0c0", store: "#87CEEB", const: "#9e9e9e", reduce: "#FF5B5B", assert: "#cccccc",
   range: "#c8a0e0", barrier: "#ff8080", if: "#c8b0c0", special: "#c0c0ff",
-  index: "#D8F9E4", stack: "#D8F9E4",
+  index: "#D8F9E4", stack: "#D8F9E4", map: "#D8F9E4",
   wmma: "#efefc0", unshard: "#f6ccff", ins: "#eec4ff",
   // GroupOp.Movement
   reshape: "#D8F9E4", expand: "#D8F9E4", permute: "#D8F9E4", pad: "#D8F9E4", shrink: "#D8F9E4", flip: "#D8F9E4",
@@ -23,7 +23,7 @@ const OP_COLORS = {
   stage: "#FFC14D", rewrite_error: "#1a1b26", after: "#8A7866", end: "#746c64", backedge: "#464752",
 };
 
-// Every tinygrad op, plus studentgrad ASSERT, lowercase as rendered in .uir.
+// Every tinygrad op, plus studentgrad ASSERT and MAP, lowercase as rendered in .uir.
 const ALL_OPS = [
   "assert", "special", "buffer", "extern", "alloc", "noop", "rewrite_error", "param", "call", "program", "linear", "source", "binary",
   "sink", "after", "group", "stack", "getaddr", "index", "shrink", "load", "store", "wmma",
@@ -32,7 +32,7 @@ const ALL_OPS = [
   "threefry", "sub", "fdiv", "pow", "div", "mod", "where", "mulacc",
   "barrier", "range", "if", "end", "endif", "backedge", "const", "custom", "customi", "ins",
   "contiguous_backward", "detach", "stage", "copy", "native", "mselect", "mstack", "custom_function",
-  "reshape", "permute", "expand", "pad", "flip", "unshard", "reduce", "allreduce", "pyliteral",
+  "reshape", "permute", "expand", "pad", "flip", "map", "unshard", "reduce", "allreduce", "pyliteral",
 ];
 
 // longest-first so e.g. `custom_function` wins over `custom`

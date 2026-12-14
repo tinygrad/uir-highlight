@@ -4,7 +4,7 @@ Syntax highlighting for tinygrad and studentgrad UIR files (`.uir`), including t
 SSA wire format printed by `render_uir` / `UOp.render_uir()`.
 
 Ops use **tinygrad's palette** (from `uops_colors` in `tinygrad/uop/render.py`),
-with readability adjustments for `const` and `end`, plus studentgrad's `assert`.
+with readability adjustments for `const` and `end`, plus studentgrad's `assert` and `map`.
 Colors are applied via editor decorations so they
 show up identically in any color theme, including nested inline ops such as
 `(load (index (after %alloced, %5), 2))`:
@@ -24,7 +24,7 @@ show up identically in any color theme, including nested inline ops such as
 | `native` | `#bf71b6` |
 | `stage` | `#FFC14D` |
 | ALU ops (including `cast`) | `#ffffc0` |
-| `stack`, `index`, `reshape`, `expand`, `permute`, `pad`, `shrink`, `flip` | `#D8F9E4` |
+| `stack`, `index`, `map`, `reshape`, `expand`, `permute`, `pad`, `shrink`, `flip` | `#D8F9E4` |
 | ... | see `extension.js` |
 
 Axis types (`WEAK`, `GLOBAL`, `LOCAL`, ...) are colored per tinygrad's `axis_colors`
@@ -65,12 +65,12 @@ matching assignments in its definition picker.
 
 ## Install
 
-Copy/symlink this folder into `~/.vscode/extensions/uir-highlight-0.2.7`, or:
+Copy/symlink this folder into `~/.vscode/extensions/uir-highlight-0.2.8`, or:
 
 ```sh
 npm i -g @vscode/vsce
 vsce package
-code --install-extension uir-highlight-0.2.7.vsix
+code --install-extension uir-highlight-0.2.8.vsix
 ```
 
 Or just open the folder in VSCode and press F5 to try it in an Extension Development Host.

@@ -44,6 +44,12 @@ test("renamed tinygrad ALU ops have dedicated scopes and respect token boundarie
   for (const op of ["reciprocal", "cdiv", "cmod", "floordiv", "floormod"]) await assertScope(op, "source.uir");
 });
 
+test("studentgrad map has its own opcode scope inside stage", async () => {
+  const tokens = await tokenize("%map = stage (map %x %t) addrspace=LOCAL");
+  assert.deepEqual(tokens.filter(t => t.scope === "keyword.other.op.uir.map").map(t => t.value), ["map"]);
+  assert.equal(tokens[0].scope, "variable.other.ssa.uir");
+});
+
 test("studentgrad assert has an opcode scope without stealing refs or attribute keys", async () => {
   await assertScope("assert", "keyword.other.op.uir.assert");
   await assertScope("%assert", "variable.other.ssa.uir");

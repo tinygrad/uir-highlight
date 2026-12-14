@@ -9,7 +9,7 @@ const OP_COLORS = {
   // ASSERT explicitly matches Dark Modern's default foreground.
   const: "#9e9e9e", reduce: "#FF5B5B", assert: "#cccccc",
   range: "#c8a0e0", barrier: "#ff8080", if: "#c8b0c0", special: "#c0c0ff",
-  index: "#D8F9E4", stack: "#D8F9E4",
+  index: "#D8F9E4", stack: "#D8F9E4", map: "#D8F9E4",
   wmma: "#efefc0", unshard: "#f6ccff", ins: "#eec4ff",
   reshape: "#D8F9E4", expand: "#D8F9E4", permute: "#D8F9E4", pad: "#D8F9E4", shrink: "#D8F9E4", flip: "#D8F9E4",
   cast: "#ffffc0", exp2: "#ffffc0", log2: "#ffffc0", sin: "#ffffc0", sqrt: "#ffffc0", recip: "#ffffc0", neg: "#ffffc0", trunc: "#ffffc0",

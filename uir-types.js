@@ -274,7 +274,7 @@ function inferType(node, cache = new WeakMap(), visiting = new Set()) {
     else if (op === "permute") {
       const order = shapeValue(sources[1]);
       shape = order && first?.shape && order.every(i => i < first.shape.length) ? order.map(i => first.shape[i]) : null;
-    } else if (op === "stage") {
+    } else if (op === "stage" || op === "map") {
       const extents = sources.slice(1).map(range =>
         range.kind === "op" && range.op === "range" ? constantNumber(range.sources[0]) : null
       );

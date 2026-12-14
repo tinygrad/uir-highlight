@@ -391,6 +391,10 @@
           "name": "keyword.other.op.uir.pad"
         },
         {
+          "match": "\\bmap\\b",
+          "name": "keyword.other.op.uir.map"
+        },
+        {
           "match": "\\bor\\b",
           "name": "keyword.other.op.uir.or"
         },
